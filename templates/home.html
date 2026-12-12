@@ -1,301 +1,66 @@
-<!DOCTYPE html> <!-- initializing code format -->
-
-<html>
-
-    <head>
-        <link rel="stylesheet" href="/static/style-home-page.css">              <!-- link rel tells the page that it is a stylesheet and href is the path to the stylesheet     -->
-        <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"> <!--Import for Java AOS-->
-        
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Unbounded:wght@800&family=Valley+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-        <title>Home | Tristan Dela Cruz!</title>                                      <!-- page title -->
-    </head>
-
-    <body>
-        <nav>                                                                   <!-- naviatgion bar of text-->
-            <div class="nav-links" data-aos="zoom-in" data-aos-duration="1500">
-                <a href="/">home</a>                                            <!-- navigation bar link to home page -->                               <!-- navigation bar link to projects page -->
-                <a href="/projects">projects</a>
-                <a href="/connect">connect</a>                                  <!-- navigation bar link to about page -->
-            </div>
-            <div class="nav-name" data-aos="zoom-in" data-aos-duration="1500"><em>Tristan Dela Cruz</em></div>
-        </nav>
-
-
-        <!--BME HOOK-->
-        <div class="Hook" data-aos="zoom-in" data-aos-duration="1500">                                                      <!-- Container with my BME Hook-->
-            <hr class="top-banner-line">                                        <!--horitonal line-->
-            <h1>A <strong>BME</strong> WITH <strong>VERSATILITY</strong> </h1>                                     <!--text-->
-            <h3>(biomedical engineer)</h3>                                      <!--text-->
-            <hr class="bottom-banner-line">                                     <!--horitonal line-->
+{% extends "base.html" %}
+{% block title %}Tristan Dela Cruz | Biomedical Engineer{% endblock %}
+{% block content %}
+<section class="intro intro-home">
+    <div class="intro-text">
+        <p class="eyebrow">Biomedical Engineering &middot; UC Irvine</p>
+        <h1>Hi, I'm Tristan. I design and build mechanical systems.</h1>
+        <p class="lead">I've designed suspension for a hyperloop pod, a wheel hub for a Mars rover, and led a six-person drone team. This summer I ran process-improvement projects on a PCB manufacturing line at TTM Technologies.</p>
+        <p class="tags"><span>First-generation college student</span><span>Filipino-American</span></p>
+        <div class="actions">
+            <a class="button" href="{{ url_for('static', filename='Tristan Dela Cruz Resume.pdf') }}" target="_blank" rel="noopener">View resume</a>
+            <a class="button button-quiet" href="/connect">Get in touch</a>
         </div>
+    </div>
+    <img class="intro-photo" src="{{ url_for('static', filename='headshot.jpg') }}" alt="Tristan Dela Cruz">
+</section>
 
-        <!--SKILLS CONVEYOR-->
-        <div class="Skills" data-aos="zoom-in" data-aos-duration="1500">                                                    <!--Container with my list of skills-->
-            <div class="Skills-conveyor">
-                <span>SOLIDWORKS</span>
-                <span>ANSYS</span>
-                <span>3D PRINTING</span>
-                <span>2D DRAWINGS & DOCUMENTS</span>
-                <span>FINITE ELEMENT ANALYSIS</span>
-                <span>Lean Six Sigma White Belt</span>
-                <span>PCB Manufacturing</span>
-                <span>Design of Experiments</span>
-                <span>Metal Machinery</span>
-                <span>Wood Machinery</span>
-                <span>Visual Studio Code</span>
-                <span>Ignition Automation</span>
-                <span>Python</span>
-                <span>HTML</span>
-                <span>Excel</span>
-                <!--loop-->
-                <span>SOLIDWORKS</span>
-                <span>ANSYS</span>
-                <span>3D PRINTING</span>
-                <span>2D DRAWINGS & DOCUMENTS</span>
-                <span>FINITE ELEMENT ANALYSIS</span>
-                <span>Lean Six Sigma White Belt</span>
-                <span>PCB Manufacturing</span>
-                <span>Design of Experiments</span>
-                <span>Metal Machinery</span>
-                <span>Wood Machinery</span>
-                <span>Visual Studio Code</span>
-                <span>Ignition Automation</span>
-                <span>Python</span>
-                <span>HTML</span>
-                <span>Excel</span>
+<section class="block">
+    <h2 class="section-title">Selected projects</h2>
+    <div class="grid grid-3">
+        {% for p in featured %}
+        <a class="tile" href="/projects/{{ p.slug }}">
+            <div class="tile-img"><img src="{{ url_for('static', filename=p.image) }}" alt="{{ p.name }}"></div>
+            <span class="tile-title">{{ p.name }}</span>
+            <span class="tile-meta">{{ p.team }}</span>
+        </a>
+        {% endfor %}
+    </div>
+    <p class="more"><a href="/projects">All projects &rarr;</a></p>
+</section>
+
+<section class="block">
+    <h2 class="section-title">Experience</h2>
+    <ol class="timeline">
+        {% for job in experience %}
+        <li class="job">
+            <img class="job-logo" src="{{ url_for('static', filename=job.logo) }}" alt="">
+            <div class="job-body">
+                <h3>{{ job.org }}</h3>
+                <ul class="job-roles">
+                    {% for role, dates in job.roles %}
+                    <li><span>{{ role }}</span><span class="muted">{{ dates }}</span></li>
+                    {% endfor %}
+                </ul>
+                <p>{{ job.summary }}</p>
+                <p class="chips">{% for s in job.skills %}<span>{{ s }}</span>{% endfor %}</p>
+                {% if job.project_links %}
+                <p class="job-projects">Projects:
+                    {% for p in job.project_links %}<a href="/projects/{{ p.slug }}">{{ p.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+                </p>
+                {% endif %}
             </div>
-        </div>
+        </li>
+        {% endfor %}
+    </ol>
+</section>
 
-        <!--WELCOME-->
-
-        <div class="Welcome" data-aos="fade-down" data-aos-duration="1500">
-            <h1>WELCOME!</h1>
-            <h2>I'm Tristan Dela Cruz</h2>
-            <div class="Welcome-tags">
-                <span class="tag"><strong>First Generation</strong></span>
-                <span class="tag"><strong>Filipino-American</strong></span>
-                <span class="tag"><strong>4th Year Undergraduate</strong></span>
-            </div>
-        </div>
-        
-        <!--GIF & FLIP-->
-        <div class="intro" data-aos="fade-down" data-aos-duration="1500">
-            <div class="intro-left">
-                <img src ="/static/intro.gif" alt="headshot">
-            </div>
-            <div class="intro-right" data-aos="fade-down" data-aos-duration="1500">
-                <h1>Hello! My name is Tristan Dela Cruz! </h1>
-                <br>
-                <h1>I am <strong>First Generation College Student</strong> studying
-                    <strong>Biomedical Engineering!</strong> at the <strong>University of California, Irvine</strong>! I have strong tenacity to learn new concepts and progress myself as an engineer! I would not be the person I am today without the people that support me!
-                </h1> 
-                <br>
-                <h1> Welcome to my <strong>Portfolio!</strong> Look around and see what interests you!</h1>
-            </div>
-        </div>
-
-        <div class="orgs" data-aos="zoom-in" data-aos-duration="1500">
-            <div class="orgs-conveyor">
-                <span class="org-logo"><img src="/static/TTM_LOGO.png" alt="TTM Technologies"></span>
-                <span class="org-logo"><img src="/static/HX.png" alt="UCI HyperXite"></span>
-                <span class="org-logo"><img src="/static/LEGACY.png" alt="UCI Legacy Robotics"></span>
-                <span class="org-logo"><img src="/static/FEP.png" alt="FUSION Engineering Project"></span>
-                <span class="org-logo"><img src="/static/ASME.png" alt="UCI ASME"></span>
-                <!-- loop -->
-                <span class="org-logo"> <img src="/static/TTM_LOGO.png" alt=""></span>
-                <span class="org-logo"><img src="/static/HX.png" alt=""></span>
-                <span class="org-logo"><img src="/static/LEGACY.png" alt=""></span>
-                <span class="org-logo"><img src="/static/FEP.png" alt=""></span>
-                <span class="org-logo"><img src="/static/ASME.png" alt=""></span>
-            </div>
-
-        </div>
-
-
-        <div class="Timeline" data-aos="fade-down" data-aos-duration="1500">
-            <h1>Check It Out!</h1>
-            <h2>The People who Push me to be a Better Engineer!</h2>
-        </div>
-
-        <hr class="Timeline-line">
-        
-
-        <!--TTM-->
-        <div class="Teams">                                                     <!-- container for my project team-->
-            <div class="Teams-Left" data-aos="fade-right" data-aos-duration="700">                                            <!-- left side of container for picture-->
-                <img src="/static/TTM_Intern_Expo_Photo.jpeg" alt="headshot">
-                <h2><em>Process Engineering Intern</em></h2>
-                <h3><em>Summer 2026</em></h3>
-            </div>
-            <div class="Teams-Right" data-aos="fade-left" data-aos-duration="400">                                           <!-- right side of container for blerb-->
-                <h2>TTM Technologies</h2>
-                <h3>At TTM Technologies, I learned <b>dry</b> and <b>wet proceesses</b> to <b>manufacturing rigid Printed Circuit Boards</b>!
-                    During the Internship, I got to lead four <b>improvement process iniatives</b> to improve production and quality at the factory and yield scrap
-                    for the company.</h3>
-                <p><b>Concepts</b></p>
-                <p>PCB Manufacturing</p>
-                <p>Design of Experiments</p>
-                <p>Ignition Automation</p>
-
-                <!--<img src="/static/TTM_LOGO.png" alt="TTM Logo" class="sticker sticker-TTM"> -->
-
-                <figure class="sticker-item sticker-Ignition">
-                    <img src="/static/Ignition_Automation_Logo.png" alt="Ignition Automation Logo">
-                    <figcaption><em>Figure 1: Ignition Automation</em></figcaption>
-                    <div class="sticker-arrow">
-                        ↗
-                    </div>
-                </figure>
-
-                <figure class="sticker-item sticker-DOE">
-                    <img src="/static/DOE (1).png" alt="DOE Image">
-                    <figcaption><em>Figure 2: Design of Experiments</em></figcaption>
-                </figure>
-                
-            </div>
-        </div>
-
-        <!--UCI HYPERXITE-->
-        <div class="Teams">                                                     <!-- container for my project team-->
-            <div class="Teams-Left" data-aos="fade-right" data-aos-duration="700">                                            <!-- left side of container for picture-->
-                <img src="/static/HX_DYNAMICS_SUBTEAM.jpg" alt="HX_Subteam Image">
-                <h2><em>Braking Engineer</em></h2>
-                <h3><em>2026 - Present</em></h3>
-                <h2><em>Dynamics Engineer</em></h2>
-                <h3><em>2025-2026</em></h3>
-            </div>
-            <div class="Teams-Right" data-aos="fade-left" data-aos-duration="400">                                           <!-- right side of container for blerb-->
-                <h2>UCI HyperXite</h2>
-                <h3>UCI HyperXite is Senior Design Engineering Project where we <b>design, manufacture</b>, 
-                    and <b>assemble</b> a high speed <b>Hyperpod</b> that runs on a linear induction motor on top of an 
-                    aluminum I-Beam track.</h3>
-                <h3>This year, I will working on <b>optimizing</b> the braking system by <b>reducing the weight and redunancy parts</b>. Along side that I will be designing a uniform braking <b>test rig</b> that will <b>help future generations</b> to validate and test their braking systems.</h3>
-                <h3>2025-2026, I utlilized <b>Solidworks</b> to 3D modeled a <b>Spring-Damper Lateral Suspension System</b> that was modeled on <b>Matlab/Simulink</b>. On top of that, I 3D modeled a conceptual <b>vertical suspension test-rig</b> that would be pasted onto the next year's stabilization team</h3>
-                <p><b>Concepts</b></p>
-                <p>Pneumatic & Gas Spring Systems</ps>
-                <p>Spring and Damper Suspension Linkage Systems</p>
-
-                <!--<img src="/static/HX.png" alt="HX Logo" class="sticker sticker-HX">-->
-
-                <figure class="sticker-item sticker-item--active sticker-Suspension_Test_Rig">
-                    <a href="/projects/vertical-suspension-test-rig">
-                        <img src="/static/Suspension_Test_Rig.png" alt="Test Rig">
-                        <figcaption><em>Figure 3: Vertical Suspension Test Rig</em></figcaption>
-                    </a>
-                </figure>
-
-                <figure class="sticker-item sticker-item--active sticker-hx_lateral_suspension">
-                    <a href="/projects/lateral-suspension-system">
-                        <img src="/static/hx_lateral_suspension.png" alt="Lateral Suspension">
-                        <figcaption><em>Figure 4: HX 11 Final Lateral Suspension System</em></figcaption>
-                    </a>
-                </figure>
-            </div>
-        </div>
-
-        <!--UCI LEGACY ROBOTICS-->
-        <div class="Teams">                                                     <!-- container for my project team-->
-            <div class="Teams-Left" data-aos="fade-right" data-aos-duration="700">                                            <!-- left side of container for picture-->
-                <img src="/static/UCI_LEGACY_SUBTEAM.jpg" alt="LEGACY_Subteam Image">
-                <h2><em>Drone Team Lead</em></h2>
-                <h3><em>2025 - 2026</em></h3>
-                <h2><em>Dynamics Engineer</em></h2>
-                <h3><em>2024-2025</em></h3>
-            </div>
-            <div class="Teams-Right" data-aos="fade-left" data-aos-duration="400">                                           <!-- right side of container for blerb-->
-                <h2>UCI Legacy Robotics</h2>
-                <h3>UCI Legacy Robotics is Senior Design Engineering Project Team where we <b>design, manufacture, and 
-                    assemble a Mars Rover</b> to participate in the annual Univeristy Rover Challenge <b>competing 
-                    against 50+ universities</b>.</h3>
-                <h3>In 2025-2026, I worked my way up to become a <b>Drone Subteam Lead</b> where I recruited a team of six to collaborate in designing, manufacturing, and assembling a large <b>fpv drone</b> for competition.</h3>
-                <h3>In 2024-2025, I joined as Dynamics Engineer where I worked on a <b>Tank Steering Wheel Hub for the Mars Rover</b>. I worked with different <b>sheet metal materials, shapes, and weight reduction designs</b> . Then in the summer I worked on a <b>Independent Steering    Mechanism</b> that would be passed onto the next year's Dynamics subteam.</h3>
-                <p><b>Concepts</b></p>
-                <p>Drone Mechanics</p>
-                <p>Mars Rover Design & Manufacturing</p>   
-                <p>Leadership & Management</p>        
-
-                <!--<img src="/static/LEGACY.png" alt="Legacy Logo" class="sticker sticker-Legacy">-->
-
-                <figure class="sticker-item sticker-legacy_drone">
-                    <img src="/static/legacy_drone.png" alt="FPS Drone">
-                    <figcaption><em>Figure 6: Heavy Duty FPS Drone</em></figcaption>
-                </figure>
-
-                <figure class="sticker-item sticker-item--active sticker-LEGACY_Wheel_Hub">
-                    <a href="/projects/mars-rover-wheel-hub">
-                        <img src="/static/LEGACY_Wheel_Hub.png" alt="Wheel Hub">
-                        <figcaption><em>Figure 7: Tank Steering Wheel Hub</em></figcaption>
-                    </a>
-                </figure>
-            </div>
-        </div>
-
-        <!--FEP-->
-        <div class="Teams">                                                     <!-- container for my project team-->
-            <div class="Teams-Left" data-aos="fade-right" data-aos-duration="700">                                            <!-- left side of container for picture-->
-                <img src="/static/LeDrone_Pic.jpg" alt="LEGACY_Subteam Image">
-                <h2><em>Project Advisor</em></h2>
-                <h3><em>2025-2026</em></h3>
-                <h2><em>Drone Engineer</em></h2>
-                <h3><em>2024 - 2025</em></h3>
-                <h2><em>Arm Engineer</em></h2>
-                <h3><em>2023-2024</em></h3>
-            </div>
-            <div class="Teams-Right" data-aos="fade-left" data-aos-duration="400">                                           <!-- right side of container for blerb-->
-                <h2>FUSION Engineering Project</h2>
-                <h3>FUSION Engineering Project is an <b>annual project</b> that changes every 
-                    year giving FUSIONatUCI General members a chance to <b>gain hands on 
-                    engineering experience straight out of college.</b>
-                </h3>
-                <h3>In 2025-2026, I was honored an opportunity to become a <b>Project Advisor</b> where I <b>advised two project directors</b> in facilitating a successfull project program and competition that held over <b>50+ people</b> and three <b> industry representatives</b>.</h3>
-                <h3>In 2024-2025, now with a little bit more experience in 3D Modeling, I modeled a <b>fpv drone frame</b> and produced <b>2D drawings</b> for documentation</h3>
-                <h3>In 2023-2024, I barely had any 3D Modeling experience. However in my first year in the project, I worked hard to <b>3D Model</b> and manufacture a <b>2DOF Robotic Arm</b> that would be compatible with an end-effector and chassis</h3>
-                <p><b>Concepts</b></p>
-                <p>Arm Mechanics</p>
-                <p>Drone Mechanics</p>
-                <p>Leadership & Guidance</p>
-
-                <!--<img src="/static/FEP.png" alt="FEP Logo" class="sticker sticker-FEP">-->
-
-                <figure class="sticker-item sticker-fep_remote_drone">
-                    <img src="/static/fep_remote_drone.png" alt="Cargo Drone">
-                    <figcaption><em>Figure 8: Remote Controlled Cargo Drone</em></figcaption>
-                </figure>
-
-                <figure class="sticker-item sticker-Mobile_Gestured_Robotic_Arm">
-                    <img src="/static/Mobile_Gestured_Robotic_Arm.png" alt="Bell Crank Suspension">
-                    <figcaption><em>Figure 9: Mobile Gestured Robotic Arm</em></figcaption>
-                </figure>
-            </div>
-        </div>
-        
-
-        <div class="end-banner">                                        <!-- container for end of page contact banner-->
-            <h1>Tristan Dela Cruz</h1>
-            <div class="end-banner-contact">
-                <a href="https://www.linkedin.com/in/tristandelacruz"><em>Linkedin</em></a>
-                <a href="mailto:tristanmdelacruz@gmail.com"><em>Email</em></a>
-            </div>
-        </div>
-
-
-    <!--Java Scripts-->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>     <!--Import for Java AOS-->
-    <script>
-        AOS.init();
-    </script>
-
-    <script>
-    const firstBanner = document.getElementById('firstIntroBanner');
-    if (firstBanner) {
-        firstBanner.addEventListener('click', () => {
-            firstBanner.classList.toggle('is-flipped');
-        });
-    }
-    </script>
-
-    </body>
-
-</html>
+<section class="block">
+    <h2 class="section-title">Skills</h2>
+    <dl class="skills">
+        {% for group, items in skills.items() %}
+        <div><dt>{{ group }}</dt><dd>{{ items | join(", ") }}</dd></div>
+        {% endfor %}
+    </dl>
+</section>
+{% endblock %}

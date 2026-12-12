@@ -1,8 +1,6 @@
 # idk what i am doing 7/19/2026
-from pathlib import Path
 from flask import Flask, abort, render_template
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
 app = Flask(__name__)
 
 PROJECTS = [
@@ -63,7 +61,7 @@ PROJECTS = [
         "purpose": "Explore a bell-crank mechanism that translates lateral pod motion into controlled spring-and-damper travel, providing a more compact and tunable suspension alternative.",
         "why": ["Use leverage geometry to package the suspension in a compact area.", "Provide an alternative to a direct acting suspension layout."],
         "design_p1": "I first got the idea of a bell crank from looking at F1 car suspensions. My first iteration of design, I had misproportioned the parts so the bell crank was way too small compared to the linkages.",
-        "design_p2": "From there I increase the bell crank size, however my issue was finding the right size where it could fit in the margins of space that was given to me and optimizing the rotation of the bell crank.",
+        "design_p2": "From there I increased the bell crank size, however my issue was finding the right size where it could fit in the margins of space that was given to me and optimizing the rotation of the bell crank.",
         "design_p3": "The final design was a good sized bell crank and to compensate to getting a bigger spring-damper that I would be able to buy on the market, I angled the spring-damper so that it would align better in compression when hitting an external bump.",
         "roadblocks": [
             {"title": "Motion ratio", "text": "Small changes to pivot locations significantly affected force and travel, so the geometry needed repeated checks. Lots of hand calculations"},
@@ -80,23 +78,23 @@ PROJECTS = [
         "image": "LEGACY_Wheel_Hub.png",
         "design_one": "before.png",
         "design_two": "LEGACY_Wheel_Hub.png",
-        "design_three": "weight.jpg",
+        "design_three": "weight-web.jpg",
         "overview": "Wheel Hub with Drive Motor Housing and Aluminum Sheet Metal for connection to Rocker Bogie Suspension System",
         "purpose": "Create a robust wheel-hub concept for a Mars rover that supports expected loading while integrating the wheel and drive hardware into a manufacturable package.",
-        "why": ["Execute drive during terrain competitiion traversals.", "Make it manufacturable & changeable to independent steering."],
-        "design_p1": " I was coming in with a design that had already been made, however my task was to switch the connection from pvp pipes to aluminum sheet metal.",
-        "design_p2": " Thus I collaborated with my team lead to make a aluminum sheet metal shape that would help connect to the drive motor housing and create a connection to the rocker bogie suspension system. ",
-        "design_p3": "The final design incorporated standoffs to increase the strenght of the sheet metal has it would hold up a 50+ pound mars rover.",
+        "why": ["Execute drive during terrain competition traversals.", "Make it manufacturable & changeable to independent steering."],
+        "design_p1": "I was coming in with a design that had already been made, however my task was to switch the connection from PVC pipes to aluminum sheet metal.",
+        "design_p2": "Thus I collaborated with my team lead to make an aluminum sheet metal shape that would help connect to the drive motor housing and create a connection to the rocker bogie suspension system.",
+        "design_p3": "The final design incorporated standoffs to increase the strength of the sheet metal as it would hold up a 50+ pound mars rover.",
         "roadblocks":[
-            {"title": "3D Printing Treads", "text": "3D Printing the treads from TPU held a huge problem with our design as our 3D printer could not handle the amount of tpu being displaced and putting the tread on top of a wheel frame posed difficult due to it's stiffness."},
-            {"title": "Timeline", "text": " Unfortunately this design did not make it to the fabrication process as the year ended and a new team took over the responsibility. However the design was used as an influence to more new designs."}],
-        "result": "A wheel-hub design that served it's intent with being compatible with tank steering capabilities and structural integrity.",
-        "lessons": ["Communicate when you need help. There was a time where I stayed up until 4am designing when in reality I just needed some feedback.", "Design for it's purpose, sometimes overdesigning can kill the product."],
+            {"title": "3D Printing Treads", "text": "3D Printing the treads from TPU held a huge problem with our design as our 3D printer could not handle the amount of tpu being displaced and putting the tread on top of a wheel frame posed difficult due to its stiffness."},
+            {"title": "Timeline", "text": "Unfortunately this design did not make it to the fabrication process as the year ended and a new team took over the responsibility. However the design was used as an influence to more new designs."}],
+        "result": "A wheel-hub design that served its intent with being compatible with tank steering capabilities and structural integrity.",
+        "lessons": ["Communicate when you need help. There was a time where I stayed up until 4am designing when in reality I just needed some feedback.", "Design for its purpose, sometimes overdesigning can kill the product."],
     },
     
 
     {
-        "slug": "remote-controlled-cargo-drone", "clickable": False,
+        "slug": "remote-controlled-cargo-drone", "clickable": True,
         "name": "Remote-Controlled Cargo Drone",
         "role": "Mechanical Engineer",
         "date": "December 2024 – May 2025",
@@ -118,7 +116,7 @@ PROJECTS = [
         "lessons": ["Communicate interfaces early and often — waiting for other teams to finalize before starting creates bottlenecks.", "The simplest structure that meets the requirement is usually the best starting point."],
     },
     {
-        "slug": "mobile-gestured-robotic-arm",
+        "slug": "mobile-gestured-robotic-arm", "clickable": True,
         "name": "Mobile Gestured Robotic Arm",
         "role": "Mechanical Engineer",
         "date": "December 2023 – June 2024",
@@ -150,8 +148,83 @@ CARD_METADATA = {
     "mobile-gestured-robotic-arm": {"concepts": ["Arm mechanics"], "softwares": ["SOLIDWORKS"]},
 }
 
+TEAMS = {
+    "vertical-suspension-test-rig": "UCI HyperXite",
+    "lateral-suspension-system": "UCI HyperXite",
+    "bell-crank-lateral-suspension": "UCI HyperXite",
+    "mars-rover-wheel-hub": "UCI Legacy Robotics",
+    "remote-controlled-cargo-drone": "FUSION Engineering Project",
+    "mobile-gestured-robotic-arm": "FUSION Engineering Project",
+}
+
 for project in PROJECTS:
     project.update(CARD_METADATA[project["slug"]])
+    project["team"] = TEAMS[project["slug"]]
+    # Unique draft images in order, so pages with one picture don't repeat it three times.
+    drafts = []
+    for img in (project["design_one"], project["design_two"], project["design_three"]):
+        if img not in drafts:
+            drafts.append(img)
+    project["drafts"] = drafts
+
+PROJECTS_BY_SLUG = {p["slug"]: p for p in PROJECTS}
+
+# Experience timeline on the home page, newest first.
+EXPERIENCE = [
+    {
+        "org": "TTM Technologies",
+        "logo": "TTM_LOGO.png",
+        "roles": [("Process Engineering Intern", "Summer 2026")],
+        "summary": "Learned the dry and wet processes behind rigid printed circuit board manufacturing, "
+                   "and led four process-improvement initiatives to raise production and quality and cut scrap.",
+        "skills": ["PCB manufacturing", "Design of Experiments", "Ignition Automation"],
+        "projects": [],
+    },
+    {
+        "org": "UCI HyperXite",
+        "logo": "HX.png",
+        "roles": [("Braking Engineer", "2026 – Present"), ("Dynamics Engineer", "2025 – 2026")],
+        "summary": "Senior design team that designs, builds and assembles a high-speed hyperpod running on a linear "
+                   "induction motor over an aluminum I-beam track. Now reducing weight and redundant parts in the braking "
+                   "system and designing a braking test rig for future teams. Before that, designed the HX 11 "
+                   "spring-damper lateral suspension in SOLIDWORKS, modeled it in MATLAB/Simulink, and drew up a "
+                   "concept vertical suspension test rig.",
+        "skills": ["Spring-damper linkages", "Pneumatic & gas spring systems", "SOLIDWORKS", "MATLAB / Simulink"],
+        "projects": ["lateral-suspension-system", "vertical-suspension-test-rig", "bell-crank-lateral-suspension"],
+    },
+    {
+        "org": "UCI Legacy Robotics",
+        "logo": "LEGACY.png",
+        "roles": [("Drone Team Lead", "2025 – 2026"), ("Dynamics Engineer", "2024 – 2025")],
+        "summary": "Senior design team that builds a Mars rover for the University Rover Challenge, competing against "
+                   "50+ universities. Recruited and led a team of six to design, manufacture and assemble a large FPV "
+                   "drone for competition. Before that, designed the rover's tank-steering wheel hub in aluminum sheet "
+                   "metal, then an independent steering mechanism for the next year's team.",
+        "skills": ["Drone mechanics", "Sheet metal design", "Team leadership"],
+        "projects": ["mars-rover-wheel-hub"],
+    },
+    {
+        "org": "FUSION Engineering Project",
+        "logo": "FEP.png",
+        "roles": [("Project Advisor", "2025 – 2026"), ("Drone Engineer", "2024 – 2025"), ("Arm Engineer", "2023 – 2024")],
+        "summary": "A yearly hands-on project for FUSION at UCI members. Advised two project directors running a program "
+                   "and competition for 50+ people with three industry representatives. Earlier, modeled a cargo drone "
+                   "frame with 2D drawings, and in my first year designed and built a 2-DOF robotic arm.",
+        "skills": ["Arm mechanics", "Drone mechanics", "Mentoring"],
+        "projects": ["remote-controlled-cargo-drone", "mobile-gestured-robotic-arm"],
+    },
+]
+
+for job in EXPERIENCE:
+    job["project_links"] = [PROJECTS_BY_SLUG[slug] for slug in job["projects"]]
+
+SKILLS = {
+    "Design & analysis": ["SOLIDWORKS", "ANSYS", "Finite element analysis", "2D drawings", "3D printing", "MATLAB / Simulink"],
+    "Manufacturing": ["PCB manufacturing", "Design of Experiments", "Lean Six Sigma White Belt", "Metal & wood machinery"],
+    "Software": ["Python", "Ignition Automation", "HTML", "Excel"],
+}
+
+FEATURED = ["lateral-suspension-system", "mars-rover-wheel-hub", "vertical-suspension-test-rig"]
 
 
 @app.route("/projects")
@@ -161,7 +234,7 @@ def projects():
 
 @app.route("/projects/<slug>")
 def project_detail(slug):
-    project = next((item for item in PROJECTS if item["slug"] == slug), None)
+    project = PROJECTS_BY_SLUG.get(slug)
     if project is None:
         abort(404)
     return render_template("project_details.html", project=project)
@@ -169,11 +242,12 @@ def project_detail(slug):
 
 @app.route("/")
 def home():
-    return render_template("home.html")
+    featured = [PROJECTS_BY_SLUG[slug] for slug in FEATURED]
+    return render_template("home.html", featured=featured, experience=EXPERIENCE, skills=SKILLS)
 
 
 @app.route("/connect")
-def about():
+def connect():
     return render_template("connect.html")
 
 

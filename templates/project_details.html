@@ -1,29 +1,48 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/static/style-project-page.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Valley+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <title>{{ project.name }} | Preview</title>
-</head>
-<body>
-    <nav>
-        <div class="nav-links" data-aos="zoom-in" data-aos-duration="1500">
-            <a href="/">home</a>
-            <a href="/projects">projects</a>
-            <a href="/connect">connect</a>
-        </div>
-        <div class="nav-name" data-aos="zoom-in" data-aos-duration="1500"><em>Tristan Dela Cruz</em></div>
-    </nav>
-    <main class="case-study" data-aos="zoom-in" data-aos-duration="1500">
-        <header class="case-header"><h1>{{ project.name }}</h1><p>{{ project.role }} · {{ project.date }}</p></header>
-        <section><h2>Purpose</h2><p>{{ project.purpose }}</p></section>
-        <section><h2>Why?</h2><ul>{% for reason in project.why %}<li>{{ reason }}</li>{% endfor %}</ul></section>
-        <section class="design-drafts"><h2>Design Drafts</h2> <p>{{project.design_p1}}</p> <p>{{project.design_p2}}</p> <p>{{project.design_p3}}</p><div class="draft-images"><img src="/static/{{project.design_one}}" alt="{{ project.name }} design draft"><img src="/static/{{ project.design_two }}" alt="{{ project.name }} design detail"><img src="/static/{{ project.design_three }}" alt="{{ project.name }} design concept"></div></section>
-        <section><h2>Road Blocks</h2>{% for block in project.roadblocks %}<div class="roadblock"><h3>{{ block.title }}</h3><p>{{ block.text }}</p></div>{% endfor %}</section>
-        <section id="result" class="result"><h2>Result &amp; What I Learned</h2><p>{{ project.result }}</p><h3>What I learned</h3><ul>{% for lesson in project.lessons %}<li>{{ lesson }}</li>{% endfor %}</ul></section>
-        <a class="back-link" href="/projects">← Back to projects</a>
-    </main>
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}{{ project.name }} | Tristan Dela Cruz{% endblock %}
+{% block content %}
+<article class="case">
+    <a class="back" href="/projects">&larr; Projects</a>
+    <h1>{{ project.name }}</h1>
+    <p class="lead">{{ project.overview }}</p>
+    <dl class="facts">
+        <div><dt>Team</dt><dd>{{ project.team }}</dd></div>
+        <div><dt>Role</dt><dd>{{ project.role }}</dd></div>
+        <div><dt>Date</dt><dd>{{ project.date }}</dd></div>
+        <div><dt>Concepts</dt><dd>{{ project.concepts | join(", ") }}</dd></div>
+        <div><dt>Software</dt><dd>{{ project.softwares | join(", ") }}</dd></div>
+    </dl>
+
+    <div class="hero"><img src="{{ url_for('static', filename=project.image) }}" alt="{{ project.name }}"></div>
+
+    <h2>Purpose</h2>
+    <p>{{ project.purpose }}</p>
+    <ul>{% for r in project.why %}<li>{{ r }}</li>{% endfor %}</ul>
+
+    <h2>Design process</h2>
+    <p>{{ project.design_p1 }}</p>
+    <p>{{ project.design_p2 }}</p>
+    <p>{{ project.design_p3 }}</p>
+    {% if project.drafts | length > 1 %}
+    <div class="grid grid-3 drafts">
+        {% for img in project.drafts %}
+        <div class="tile-img"><img src="{{ url_for('static', filename=img) }}" alt="{{ project.name }} design" loading="lazy"></div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <h2>Roadblocks</h2>
+    {% for b in project.roadblocks %}
+    <h3>{{ b.title }}</h3>
+    <p>{{ b.text }}</p>
+    {% endfor %}
+
+    <h2>Result</h2>
+    <p>{{ project.result }}</p>
+
+    <h2>What I learned</h2>
+    <ul>{% for l in project.lessons %}<li>{{ l }}</li>{% endfor %}</ul>
+
+    <p class="more"><a href="/projects">&larr; All projects</a></p>
+</article>
+{% endblock %}
