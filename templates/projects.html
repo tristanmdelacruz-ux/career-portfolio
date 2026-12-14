@@ -1,11 +1,40 @@
 {% extends "base.html" %}
-{% block title %}Projects | Tristan Dela Cruz{% endblock %}
+{% block title %}Work | Tristan Dela Cruz{% endblock %}
 {% block content %}
 <section class="intro">
-    <h1>Projects</h1>
-    <p class="lead">Mechanical design work from HyperXite, Legacy Robotics, and FUSION Engineering Project.</p>
+    <h1>Work</h1>
+    <p class="lead">Experience and mechanical design projects from TTM Technologies, HyperXite, Legacy Robotics, and FUSION Engineering Project.</p>
 </section>
-<section class="grid grid-3">
+
+<section class="block block-first">
+    <h2 class="section-title">Experience</h2>
+    <ol class="timeline">
+        {% for job in experience %}
+        <li class="job">
+            <img class="job-logo" src="{{ url_for('static', filename=job.logo) }}" alt="">
+            <div class="job-body">
+                <h3>{{ job.org }}</h3>
+                <ul class="job-roles">
+                    {% for role, dates in job.roles %}
+                    <li><span>{{ role }}</span><span class="muted">{{ dates }}</span></li>
+                    {% endfor %}
+                </ul>
+                <p>{{ job.summary }}</p>
+                <p class="chips">{% for s in job.skills %}<span>{{ s }}</span>{% endfor %}</p>
+                {% if job.project_links %}
+                <p class="job-projects">Projects:
+                    {% for p in job.project_links %}<a href="/projects/{{ p.slug }}">{{ p.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+                </p>
+                {% endif %}
+            </div>
+        </li>
+        {% endfor %}
+    </ol>
+</section>
+
+<section class="block">
+    <h2 class="section-title">Projects</h2>
+    <div class="grid grid-3">
     {% for project in projects %}
         {% if project.clickable %}<a class="tile" href="/projects/{{ project.slug }}">{% else %}<div class="tile static">{% endif %}
             <div class="tile-img"><img src="{{ url_for('static', filename=project.image) }}" alt="{{ project.name }}" loading="lazy"></div>
@@ -13,5 +42,6 @@
             <span class="tile-meta">{{ project.team }} &middot; {{ project.date }}</span>
         {% if project.clickable %}</a>{% else %}</div>{% endif %}
     {% endfor %}
+    </div>
 </section>
 {% endblock %}

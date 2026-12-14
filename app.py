@@ -1,7 +1,7 @@
 # idk what i am doing 7/19/2026
 import math
 
-from flask import Flask, abort, render_template
+from flask import Flask, abort, redirect, render_template
 
 app = Flask(__name__)
 
@@ -279,9 +279,15 @@ SKILL_DIAGRAM = build_skill_diagram()
 FEATURED = ["lateral-suspension-system", "mars-rover-wheel-hub", "vertical-suspension-test-rig"]
 
 
+@app.route("/work")
+def work():
+    return render_template("projects.html", projects=PROJECTS, experience=EXPERIENCE)
+
+
 @app.route("/projects")
 def projects():
-    return render_template("projects.html", projects=PROJECTS)
+    # Old address for the Work page.
+    return redirect("/work", code=301)
 
 
 @app.route("/projects/<slug>")
@@ -296,12 +302,18 @@ def project_detail(slug):
 def home():
     # Featured projects lead the conveyor belt, then the rest in their usual order.
     ordered = [PROJECTS_BY_SLUG[slug] for slug in FEATURED] + [p for p in PROJECTS if p["slug"] not in FEATURED]
-    return render_template("home.html", belt=ordered, experience=EXPERIENCE, diagram=SKILL_DIAGRAM)
+    return render_template("home.html", belt=ordered, diagram=SKILL_DIAGRAM)
+
+
+@app.route("/about")
+def about():
+    return render_template("connect.html")
 
 
 @app.route("/connect")
 def connect():
-    return render_template("connect.html")
+    # Old address for the About page.
+    return redirect("/about", code=301)
 
 
 if __name__ == "__main__":

@@ -4,12 +4,10 @@
 <section class="intro intro-home">
     <div class="intro-text">
         <h1>Hi, I'm Tristan. I design and build mechanical systems.</h1>
-        <p class="subtitle">Biomedical Engineering &middot; UC Irvine</p>
-        <p class="lead">I've designed suspension for a hyperloop pod, a wheel hub for a Mars rover, and led a six-person drone team. This summer I ran process-improvement projects on a PCB manufacturing line at TTM Technologies.</p>
-        <p class="tags"><span>First-generation college student</span><span>Filipino-American</span></p>
+        <p class="subtitle"><span>Biomedical Engineering</span><span>UC Irvine</span><span>First-generation college student</span><span>Filipino-American</span></p>
         <div class="actions">
             <a class="button" href="{{ url_for('static', filename='Tristan Dela Cruz Resume.pdf') }}" target="_blank" rel="noopener">View resume</a>
-            <a class="button button-quiet" href="/connect">Get in touch</a>
+            <a class="button button-quiet" href="/about">Get in touch</a>
         </div>
     </div>
     <img class="intro-photo" src="{{ url_for('static', filename='headshot.jpg') }}" alt="Tristan Dela Cruz">
@@ -17,47 +15,36 @@
 
 <section class="block">
     <h2 class="section-title">Selected projects</h2>
-    <div class="belt" aria-label="Projects">
+    <p class="belt-hint">Hover here and scroll to browse projects &rarr;</p>
+    <div class="belt" aria-label="Projects" tabindex="0">
         <div class="belt-track">
-            {# The list is drawn twice so the loop wraps around without a gap. #}
-            {% for copy in [0, 1] %}
             {% for p in belt %}
-            <a class="tile belt-card" href="/projects/{{ p.slug }}"{% if copy %} aria-hidden="true" tabindex="-1"{% endif %}>
+            <a class="tile belt-card" href="/projects/{{ p.slug }}">
                 <div class="tile-img"><img src="{{ url_for('static', filename=p.image) }}" alt="{{ p.name }}"></div>
                 <span class="tile-title">{{ p.name }}</span>
                 <span class="tile-meta">{{ p.team }}</span>
             </a>
             {% endfor %}
-            {% endfor %}
         </div>
     </div>
-    <p class="more"><a href="/projects">All projects &rarr;</a></p>
-</section>
-
-<section class="block">
-    <h2 class="section-title">Experience</h2>
-    <ol class="timeline">
-        {% for job in experience %}
-        <li class="job">
-            <img class="job-logo" src="{{ url_for('static', filename=job.logo) }}" alt="">
-            <div class="job-body">
-                <h3>{{ job.org }}</h3>
-                <ul class="job-roles">
-                    {% for role, dates in job.roles %}
-                    <li><span>{{ role }}</span><span class="muted">{{ dates }}</span></li>
-                    {% endfor %}
-                </ul>
-                <p>{{ job.summary }}</p>
-                <p class="chips">{% for s in job.skills %}<span>{{ s }}</span>{% endfor %}</p>
-                {% if job.project_links %}
-                <p class="job-projects">Projects:
-                    {% for p in job.project_links %}<a href="/projects/{{ p.slug }}">{{ p.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
-                </p>
-                {% endif %}
-            </div>
-        </li>
-        {% endfor %}
-    </ol>
+    <script>
+        // While the cursor is over the belt, the scroll wheel moves the cards sideways.
+        // At either end the page scrolls normally again, so visitors never get stuck.
+        (function () {
+            var belt = document.querySelector('.belt');
+            belt.addEventListener('wheel', function (e) {
+                var delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+                if (e.deltaMode === 1) delta *= 40;
+                var max = belt.scrollWidth - belt.clientWidth;
+                var atStart = belt.scrollLeft <= 0 && delta < 0;
+                var atEnd = belt.scrollLeft >= max - 1 && delta > 0;
+                if (atStart || atEnd) return;
+                e.preventDefault();
+                belt.scrollLeft += delta;
+            }, { passive: false });
+        })();
+    </script>
+    <p class="more"><a href="/work">All work &rarr;</a></p>
 </section>
 
 <section class="block">

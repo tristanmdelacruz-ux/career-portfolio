@@ -113,19 +113,18 @@ a.tile:hover .tile-img img { transform: scale(1.03); }
 }
 
 /* ---- Subtitle under the headline ---- */
-.subtitle { color: var(--accent); font-size: .85rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 16px; }
+.subtitle { display: flex; flex-wrap: wrap; gap: 4px 0; color: var(--accent); font-size: .85rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; margin: 4px 0 0; }
+.subtitle span + span::before { content: "\00B7"; margin: 0 .7em; }
 
-/* ---- Selected projects: auto-scrolling conveyor belt ---- */
-.belt { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.belt-track { display: flex; gap: var(--space); width: max-content; animation: belt 45s linear infinite; }
-.belt:hover .belt-track, .belt:focus-within .belt-track { animation-play-state: paused; }
+/* ---- Selected projects: belt that moves with the scroll wheel while hovered ---- */
+.belt-hint { color: var(--muted); font-size: .9rem; margin: -8px 0 12px; }
+.belt { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: #d5d5d5 transparent; padding-bottom: 12px; outline: none; }
+.belt::-webkit-scrollbar { height: 6px; }
+.belt::-webkit-scrollbar-thumb { background: #d5d5d5; border-radius: 3px; }
+.belt-track { display: flex; gap: var(--space); width: max-content; }
 .belt-card { flex: 0 0 300px; }
-/* Each card is 300px + 24px gap; the track holds two copies, so moving by half loops seamlessly. */
-@keyframes belt { from { transform: translateX(0); } to { transform: translateX(calc(-50% - var(--space) / 2)); } }
-@media (prefers-reduced-motion: reduce) {
-    .belt { overflow-x: auto; }
-    .belt-track { animation: none; }
-}
+
+.block-first { padding-top: 8px; }
 
 /* ---- Skills circle diagram ---- */
 .skill-hint { color: var(--muted); font-size: .9rem; margin: -8px 0 8px; }

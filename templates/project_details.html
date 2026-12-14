@@ -2,7 +2,7 @@
 {% block title %}{{ project.name }} | Tristan Dela Cruz{% endblock %}
 {% block content %}
 <article class="case">
-    <a class="back" href="/projects">&larr; Projects</a>
+    <a class="back" href="/work">&larr; Work</a>
     <h1>{{ project.name }}</h1>
     <p class="lead">{{ project.overview }}</p>
     <dl class="facts">
@@ -43,6 +43,6 @@
     <h2>What I learned</h2>
     <ul>{% for l in project.lessons %}<li>{{ l }}</li>{% endfor %}</ul>
 
-    <p class="more"><a href="/projects">&larr; All projects</a></p>
+    <p class="more"><a href="/work">&larr; All work</a></p>
 </article>
 {% endblock %}

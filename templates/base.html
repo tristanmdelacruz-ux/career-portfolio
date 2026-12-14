@@ -14,9 +14,8 @@
         <a class="site-name" href="/">Tristan Dela Cruz</a>
         <nav>
             <a href="/" {% if request.path == '/' %}class="active"{% endif %}>Home</a>
-            <a href="/projects" {% if request.path.startswith('/projects') %}class="active"{% endif %}>Projects</a>
-            <a href="/connect" {% if request.path == '/connect' %}class="active"{% endif %}>Connect</a>
-            <a href="{{ url_for('static', filename='Tristan Dela Cruz Resume.pdf') }}" target="_blank" rel="noopener">Resume</a>
+            <a href="/work" {% if request.path == '/work' or request.path.startswith('/projects') %}class="active"{% endif %}>Work</a>
+            <a href="/about" {% if request.path == '/about' %}class="active"{% endif %}>About</a>
         </nav>
     </header>
     <main>
