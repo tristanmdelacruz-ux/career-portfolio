@@ -74,9 +74,8 @@ a.tile:hover .tile-img img { transform: scale(1.03); }
 /* ---- Merged home page: intro, experience timeline, skills ---- */
 .muted { color: var(--muted); }
 .intro-home { display: grid; grid-template-columns: 1fr 220px; gap: 48px; align-items: center; }
-.intro-photo { position: relative; width: 220px; aspect-ratio: 1 / 1; border-radius: 50%; overflow: hidden; background: var(--tile); }
-/* Zoomed in on the face: the photo is drawn larger than the circle and shifted so the head and shoulders fill it. */
-.intro-photo img { position: absolute; width: 357%; max-width: none; left: -130.5%; top: -82%; }
+.intro-photo { width: 220px; aspect-ratio: 1 / 1; border-radius: 50%; overflow: hidden; background: var(--tile); }
+.intro-photo img { width: 100%; height: 100%; object-fit: cover; }
 .eyebrow { color: var(--accent); font-size: .85rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 12px; }
 .intro-home .lead { max-width: 620px; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--accent); font-weight: 400; font-size: .9rem; margin: 20px 0 0; }

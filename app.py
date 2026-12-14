@@ -281,7 +281,7 @@ FEATURED = ["lateral-suspension-system", "mars-rover-wheel-hub", "vertical-suspe
 
 @app.route("/work")
 def work():
-    return render_template("projects.html", projects=PROJECTS, experience=EXPERIENCE)
+    return render_template("projects.html", projects=PROJECTS)
 
 
 @app.route("/projects")
