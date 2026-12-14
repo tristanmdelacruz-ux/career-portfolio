@@ -3,14 +3,14 @@
 {% block content %}
 <section class="intro intro-home">
     <div class="intro-text">
-        <h1>Hi, I'm Tristan. I design and build mechanical systems.</h1>
+        <h1>Hi, I'm Tristan.</h1>
         <p class="subtitle"><span>Biomedical Engineering</span><span>UC Irvine</span><span>First-generation college student</span><span>Filipino-American</span></p>
         <div class="actions">
             <a class="button" href="{{ url_for('static', filename='Tristan Dela Cruz Resume.pdf') }}" target="_blank" rel="noopener">View resume</a>
             <a class="button button-quiet" href="/about">Get in touch</a>
         </div>
     </div>
-    <img class="intro-photo" src="{{ url_for('static', filename='headshot.jpg') }}" alt="Tristan Dela Cruz">
+    <div class="intro-photo"><img src="{{ url_for('static', filename='headshot.jpg') }}" alt="Tristan Dela Cruz"></div>
 </section>
 
 <section class="block">

@@ -14,9 +14,9 @@ a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
 main, .site-header, .site-footer { max-width: var(--max); margin: 0 auto; padding: 0 var(--space); }
 
-.site-header { display: flex; justify-content: space-between; align-items: baseline; padding-top: 32px; padding-bottom: 32px; }
+.site-header { display: flex; justify-content: space-between; align-items: baseline; gap: 48px; padding-top: 32px; padding-bottom: 32px; }
 .site-name { font-weight: 500; }
-nav { display: flex; gap: 28px; }
+nav { display: flex; flex: 1; justify-content: space-evenly; gap: 28px; max-width: 760px; margin-left: auto; }
 nav a { color: var(--muted); transition: color .15s; }
 nav a:hover, nav a.active { color: var(--ink); }
 
@@ -74,7 +74,9 @@ a.tile:hover .tile-img img { transform: scale(1.03); }
 /* ---- Merged home page: intro, experience timeline, skills ---- */
 .muted { color: var(--muted); }
 .intro-home { display: grid; grid-template-columns: 1fr 220px; gap: 48px; align-items: center; }
-.intro-photo { width: 220px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 50%; }
+.intro-photo { position: relative; width: 220px; aspect-ratio: 1 / 1; border-radius: 50%; overflow: hidden; background: var(--tile); }
+/* Zoomed in on the face: the photo is drawn larger than the circle and shifted so the head and shoulders fill it. */
+.intro-photo img { position: absolute; width: 357%; max-width: none; left: -130.5%; top: -82%; }
 .eyebrow { color: var(--accent); font-size: .85rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 12px; }
 .intro-home .lead { max-width: 620px; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--accent); font-weight: 400; font-size: .9rem; margin: 20px 0 0; }
@@ -108,13 +110,15 @@ a.tile:hover .tile-img img { transform: scale(1.03); }
 @media (max-width: 720px) {
     .intro-home { grid-template-columns: 1fr; gap: 28px; }
     .intro-photo { order: -1; width: 140px; }
+    .subtitle { flex-wrap: wrap; white-space: normal; }
+    nav { justify-content: flex-start; margin-left: 0; }
     .job { grid-template-columns: 40px 1fr; gap: 16px; }
     .job-logo { width: 40px; height: 40px; }
 }
 
 /* ---- Subtitle under the headline ---- */
-.subtitle { display: flex; flex-wrap: wrap; gap: 4px 0; color: var(--accent); font-size: .85rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; margin: 4px 0 0; }
-.subtitle span + span::before { content: "\00B7"; margin: 0 .7em; }
+.subtitle { display: flex; flex-wrap: nowrap; white-space: nowrap; gap: 4px 0; color: var(--accent); font-size: clamp(.68rem, 1.1vw, .8rem); font-weight: 500; letter-spacing: .04em; text-transform: uppercase; margin: 4px 0 0; }
+.subtitle span + span::before { content: "\00B7"; margin: 0 .6em; }
 
 /* ---- Selected projects: belt that moves with the scroll wheel while hovered ---- */
 .belt-hint { color: var(--muted); font-size: .9rem; margin: -8px 0 12px; }
