@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ project.name }} | Tristan Dela Cruz{% endblock %}
+{% block content %}
+<article class="case">
+    <a class="back" href="/projects">&larr; Projects</a>
+    <h1>{{ project.name }}</h1>
+    <p class="lead">{{ project.overview }}</p>
+    <dl class="facts">
+        <div><dt>Role</dt><dd>{{ project.role }}</dd></div>
+        <div><dt>Date</dt><dd>{{ project.date }}</dd></div>
+        <div><dt>Concepts</dt><dd>{{ project.concepts | join(", ") }}</dd></div>
+        <div><dt>Software</dt><dd>{{ project.softwares | join(", ") }}</dd></div>
+    </dl>
+
+    <div class="hero"><img src="{{ url_for('static', filename=project.image) }}" alt="{{ project.name }}"></div>
+
+    <h2>Purpose</h2>
+    <p>{{ project.purpose }}</p>
+    <ul>{% for r in project.why %}<li>{{ r }}</li>{% endfor %}</ul>
+
+    <h2>Design process</h2>
+    <p>{{ project.design_p1 }}</p>
+    <p>{{ project.design_p2 }}</p>
+    <p>{{ project.design_p3 }}</p>
+    <div class="grid grid-3 drafts">
+        {% for img in [project.design_one, project.design_two, project.design_three] %}
+        <div class="tile-img"><img src="{{ url_for('static', filename=img) }}" alt="{{ project.name }} design" loading="lazy"></div>
+        {% endfor %}
+    </div>
+
+    <h2>Roadblocks</h2>
+    {% for b in project.roadblocks %}
+    <h3>{{ b.title }}</h3>
+    <p>{{ b.text }}</p>
+    {% endfor %}
+
+    <h2>Result</h2>
+    <p>{{ project.result }}</p>
+
+    <h2>What I learned</h2>
+    <ul>{% for l in project.lessons %}<li>{{ l }}</li>{% endfor %}</ul>
+</article>
+{% endblock %}

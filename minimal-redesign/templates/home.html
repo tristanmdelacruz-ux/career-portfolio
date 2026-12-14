@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Tristan Dela Cruz | Biomedical Engineer{% endblock %}
+{% block content %}
+<section class="intro">
+    <h1>Tristan Dela Cruz</h1>
+    <p class="lead">Biomedical engineering student at UC Irvine. Mechanical design, manufacturing, and a bit of code.</p>
+</section>
+
+<section class="grid grid-2">
+    {% for p in featured %}
+    <a class="tile" href="/projects/{{ p.slug }}">
+        <div class="tile-img"><img src="{{ url_for('static', filename=p.image) }}" alt="{{ p.name }}"></div>
+        <span class="tile-title">{{ p.name }}</span>
+    </a>
+    {% endfor %}
+</section>
+
+<section class="more">
+    <a href="/projects">All projects &rarr;</a>
+</section>
+{% endblock %}

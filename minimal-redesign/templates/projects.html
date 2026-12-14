@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Projects | Tristan Dela Cruz{% endblock %}
+{% block content %}
+<section class="intro">
+    <h1>Projects</h1>
+    <p class="lead">Mechanical design work from HyperXite, Legacy Robotics, and FUSION Engineering Project.</p>
+</section>
+<section class="grid grid-3">
+    {% for project in projects %}
+        {% if project.clickable %}<a class="tile" href="/projects/{{ project.slug }}">{% else %}<div class="tile static">{% endif %}
+            <div class="tile-img"><img src="{{ url_for('static', filename=project.image) }}" alt="{{ project.name }}" loading="lazy"></div>
+            <span class="tile-title">{{ project.name }}</span>
+            <span class="tile-meta">{{ project.date }}</span>
+        {% if project.clickable %}</a>{% else %}</div>{% endif %}
+    {% endfor %}
+</section>
+{% endblock %}
