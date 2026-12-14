@@ -5,8 +5,17 @@
     <div class="intro-text">
         <h1>Hi, I'm Tristan.</h1>
         <p class="subtitle"><span>Biomedical Engineering</span><span>UC Irvine</span><span>First-generation college student</span><span>Filipino-American</span></p>
+        <div class="bio">
+            <p>Hi, my name is Tristan Dela Cruz. I'm mainly interested in mechanical and manufacturing engineering, where I can design and manufacture components for a new product or an upcoming improvement to one.</p>
+            <p>I've joined college project teams designing and manufacturing components for a hyperloop pod, a Mars rover, and an FPV drone. My goal is to make a lasting impact on people's lives through my engineering career, and I'm excited to keep growing as an engineer!</p>
+        </div>
         <div class="actions">
-            <a class="button" href="{{ url_for('static', filename='Tristan Dela Cruz Resume.pdf') }}" target="_blank" rel="noopener">View resume</a>
+            <a class="icon-link" href="mailto:tristanmdelacruz@gmail.com" aria-label="Email">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5" fill="currentColor" opacity=".18"/><rect x="3" y="5.5" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.8 6.6 12 13l8.2-6.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="icon-link" href="https://www.linkedin.com/in/tristandelacruz/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5" fill="currentColor"/><rect x="6.6" y="10" width="2.6" height="7.6" fill="#fff"/><circle cx="7.9" cy="7.3" r="1.55" fill="#fff"/><path d="M11.2 10h2.5v1.1c.4-.7 1.3-1.3 2.6-1.3 2.2 0 2.9 1.4 2.9 3.5v4.3h-2.6v-3.9c0-1-.3-1.7-1.3-1.7s-1.5.7-1.5 1.7v3.9h-2.6z" fill="#fff"/></svg>
+            </a>
             <a class="button button-quiet" href="/about">Get in touch</a>
         </div>
     </div>
@@ -20,7 +29,7 @@
         <div class="belt-track">
             {% for p in belt %}
             <a class="tile belt-card" href="/projects/{{ p.slug }}">
-                <div class="tile-img"><img src="{{ url_for('static', filename=p.image) }}" alt="{{ p.name }}"></div>
+                <div class="tile-img{% if p.image_fill %} tile-img-fill{% endif %}"><img src="{{ url_for('static', filename=p.image) }}" alt="{{ p.name }}"></div>
                 <span class="tile-title">{{ p.name }}</span>
                 <span class="tile-meta">{{ p.team }}</span>
             </a>

@@ -11,7 +11,7 @@ PROJECTS = [
         "name": "Vertical Suspension Test Rig",
         "role": "Dynamics Engineer",
         "date": "December 2025 – June 2026",
-        "image": "vertical_sus_linkages.png",
+        "image": "vertical_test_rig_render.jpg", "image_fill": True,
         "design_one": "Round_Design.png",
         "design_two": "Suspension_Test_Rig.png",
         "design_three": "vertical_sus_linkages.png",
@@ -33,7 +33,7 @@ PROJECTS = [
         "name": "Lateral Suspension System",
         "role": "Dynamics Engineer",
         "date": "July 2025 – June 2026",
-        "image": "final_lateral_sus.png",
+        "image": "lateral_sus_render.jpg", "image_fill": True,
         "design_one": "torsion_design.png",
         "design_two": "hx_lateral_suspension.png",
         "design_three": "final_lateral_sus.png",
@@ -276,7 +276,8 @@ def build_skill_diagram():
 
 SKILL_DIAGRAM = build_skill_diagram()
 
-FEATURED = ["lateral-suspension-system", "mars-rover-wheel-hub", "vertical-suspension-test-rig"]
+# The two projects with renders lead the belt.
+FEATURED = ["lateral-suspension-system", "vertical-suspension-test-rig", "mars-rover-wheel-hub"]
 
 
 @app.route("/work")

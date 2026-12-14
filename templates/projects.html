@@ -11,7 +11,7 @@
     <div class="grid grid-3">
     {% for project in projects %}
         {% if project.clickable %}<a class="tile" href="/projects/{{ project.slug }}">{% else %}<div class="tile static">{% endif %}
-            <div class="tile-img"><img src="{{ url_for('static', filename=project.image) }}" alt="{{ project.name }}" loading="lazy"></div>
+            <div class="tile-img{% if project.image_fill %} tile-img-fill{% endif %}"><img src="{{ url_for('static', filename=project.image) }}" alt="{{ project.name }}" loading="lazy"></div>
             <span class="tile-title">{{ project.name }}</span>
             <span class="tile-meta">{{ project.team }} &middot; {{ project.date }}</span>
         {% if project.clickable %}</a>{% else %}</div>{% endif %}
