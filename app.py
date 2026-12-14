@@ -1,4 +1,6 @@
 # idk what i am doing 7/19/2026
+import math
+
 from flask import Flask, abort, render_template
 
 app = Flask(__name__)
@@ -218,11 +220,61 @@ EXPERIENCE = [
 for job in EXPERIENCE:
     job["project_links"] = [PROJECTS_BY_SLUG[slug] for slug in job["projects"]]
 
-SKILLS = {
-    "Design & analysis": ["SOLIDWORKS", "ANSYS", "Finite element analysis", "2D drawings", "3D printing", "MATLAB / Simulink"],
-    "Manufacturing": ["PCB manufacturing", "Design of Experiments", "Lean Six Sigma White Belt", "Metal & wood machinery"],
-    "Software": ["Python", "Ignition Automation", "HTML", "Excel"],
-}
+# Skills circle diagram on the home page: two category circles, each with its own skill bubbles.
+SKILL_GROUPS = [
+    {"name": "Mechanical Engineering", "key": "mech", "color": "#2B59C3",
+     "skills": ["SOLIDWORKS", "ANSYS", "Finite element analysis", "2D drawings", "MATLAB / Simulink"]},
+    {"name": "Manufacturing Engineering", "key": "mfg", "color": "#E0782F",
+     "skills": ["PCB manufacturing", "Design of Experiments", "Lean Six Sigma White Belt", "Metal & wood machinery",
+                "Ignition Automation"]},
+]
+
+# Skills that belong to both categories. They sit on the ring between the two circles
+# and light up when either category is hovered.
+SHARED_SKILLS = ["3D printing", "Python", "Excel"]
+
+
+def _wrap(text, width=11):
+    """Split a label into short lines so it fits inside a bubble."""
+    lines, line = [], ""
+    for word in text.split():
+        if line and len(line) + 1 + len(word) > width:
+            lines.append(line)
+            line = word
+        else:
+            line = f"{line} {word}".strip()
+    lines.append(line)
+    return lines
+
+
+def build_skill_diagram():
+    """Positions for the SVG diagram (viewBox 1000 x 640): hub in the middle,
+    one category on each side, skills fanned out in a half circle facing away from the hub."""
+    cx, cy, spread = 500, 320, 215
+    out = []
+    for i, group in enumerate(SKILL_GROUPS):
+        side = -1 if i == 0 else 1
+        gx = cx + side * spread
+        n = len(group["skills"])
+        bubbles = []
+        for j, skill in enumerate(group["skills"]):
+            # Angles from straight up to straight down, on the outer side.
+            t = j / (n - 1) if n > 1 else 0.5
+            ang = math.radians(-90 + 180 * t)
+            x = gx + side * 210 * math.cos(ang)
+            y = cy + 210 * math.sin(ang)
+            bubbles.append({"x": round(x, 1), "y": round(y, 1), "lines": _wrap(skill)})
+        out.append({**group, "x": gx, "y": cy, "lines": _wrap(group["name"], 12), "bubbles": bubbles})
+    # Shared skills on the hub ring: two across the top, one at the bottom.
+    shared = []
+    for skill, deg in zip(SHARED_SKILLS, (-112, -68, 90)):
+        ang = math.radians(deg)
+        shared.append({"x": round(cx + spread * math.cos(ang), 1), "y": round(cy + spread * math.sin(ang), 1),
+                       "lines": _wrap(skill)})
+    return {"cx": cx, "cy": cy, "groups": out, "shared": shared}
+
+
+SKILL_DIAGRAM = build_skill_diagram()
 
 FEATURED = ["lateral-suspension-system", "mars-rover-wheel-hub", "vertical-suspension-test-rig"]
 
@@ -242,8 +294,9 @@ def project_detail(slug):
 
 @app.route("/")
 def home():
-    featured = [PROJECTS_BY_SLUG[slug] for slug in FEATURED]
-    return render_template("home.html", featured=featured, experience=EXPERIENCE, skills=SKILLS)
+    # Featured projects lead the conveyor belt, then the rest in their usual order.
+    ordered = [PROJECTS_BY_SLUG[slug] for slug in FEATURED] + [p for p in PROJECTS if p["slug"] not in FEATURED]
+    return render_template("home.html", belt=ordered, experience=EXPERIENCE, diagram=SKILL_DIAGRAM)
 
 
 @app.route("/connect")

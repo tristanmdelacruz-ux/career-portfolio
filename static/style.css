@@ -77,7 +77,7 @@ a.tile:hover .tile-img img { transform: scale(1.03); }
 .intro-photo { width: 220px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 50%; }
 .eyebrow { color: var(--accent); font-size: .85rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 12px; }
 .intro-home .lead { max-width: 620px; }
-.tags { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); font-size: .9rem; margin: 20px 0 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--accent); font-weight: 400; font-size: .9rem; margin: 20px 0 0; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .button { display: inline-block; padding: 10px 20px; background: var(--ink); color: var(--paper); font-weight: 400; transition: background .15s; }
 .button:hover { background: var(--accent); }
@@ -102,16 +102,62 @@ a.tile:hover .tile-img img { transform: scale(1.03); }
 .job-projects a { color: var(--ink); border-bottom: 1px solid #ccc; }
 .job-projects a:hover { border-color: var(--ink); }
 
-.skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 0; }
-.skills dt { font-weight: 500; margin-bottom: 4px; }
-.skills dd { margin: 0; color: var(--muted); }
 
 .case .more { padding-top: 48px; }
 
 @media (max-width: 720px) {
     .intro-home { grid-template-columns: 1fr; gap: 28px; }
     .intro-photo { order: -1; width: 140px; }
-    .skills { grid-template-columns: 1fr; }
     .job { grid-template-columns: 40px 1fr; gap: 16px; }
     .job-logo { width: 40px; height: 40px; }
 }
+
+/* ---- Subtitle under the headline ---- */
+.subtitle { color: var(--accent); font-size: .85rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 16px; }
+
+/* ---- Selected projects: auto-scrolling conveyor belt ---- */
+.belt { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.belt-track { display: flex; gap: var(--space); width: max-content; animation: belt 45s linear infinite; }
+.belt:hover .belt-track, .belt:focus-within .belt-track { animation-play-state: paused; }
+.belt-card { flex: 0 0 300px; }
+/* Each card is 300px + 24px gap; the track holds two copies, so moving by half loops seamlessly. */
+@keyframes belt { from { transform: translateX(0); } to { transform: translateX(calc(-50% - var(--space) / 2)); } }
+@media (prefers-reduced-motion: reduce) {
+    .belt { overflow-x: auto; }
+    .belt-track { animation: none; }
+}
+
+/* ---- Skills circle diagram ---- */
+.skill-hint { color: var(--muted); font-size: .9rem; margin: -8px 0 8px; }
+.skill-map { width: 100%; max-width: 900px; height: auto; display: block; margin: 0 auto; font-family: var(--font); }
+.skill-map text { text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+.skill-map .ring { fill: none; stroke: #d8d8d8; stroke-width: 2; }
+.skill-map .hub { fill: #fff; stroke: #e2e2e2; stroke-width: 1.5; }
+.skill-map .hub-label { font-size: 20px; font-weight: 300; fill: var(--ink); }
+.skill-map .hub-strong { font-weight: 500; }
+.skill-map line.skill { stroke: #c9c9c9; stroke-width: 1.5; }
+.skill-map g.skill circle { fill: #fff; stroke: #bdbdbd; stroke-width: 1.5; }
+.skill-map g.skill text { font-size: 12.5px; fill: #444; }
+.skill-map .skill { transition: opacity .25s ease; }
+.skill-map g.skill circle, .skill-map g.skill text { transition: fill .25s ease, stroke .25s ease; }
+.skill-map g.skill { transform-box: fill-box; transform-origin: center; transition: opacity .25s ease, transform .25s ease; }
+.skill-map .cat { cursor: pointer; outline: none; transform-box: fill-box; transform-origin: center; transition: opacity .25s ease, transform .25s ease; }
+.skill-map .cat circle { fill: var(--c); }
+.skill-map .cat text { fill: #fff; font-size: 15px; font-weight: 500; }
+
+/* Hover or focus a category: fade everything else, emphasize its skills. */
+.skill-map[data-focus] .skill, .skill-map[data-focus] .cat { opacity: .12; }
+.skill-map[data-focus] line.skill { opacity: 0; }
+.skill-map[data-focus="mech"] line.skill-mech, .skill-map[data-focus="mfg"] line.skill-mfg { opacity: 1; }
+.skill-map[data-focus="mech"] .skill-mech, .skill-map[data-focus="mfg"] .skill-mfg,
+.skill-map[data-focus="mech"] .cat[data-cat="mech"], .skill-map[data-focus="mfg"] .cat[data-cat="mfg"] { opacity: 1; }
+.skill-map[data-focus="mech"] .cat[data-cat="mech"], .skill-map[data-focus="mfg"] .cat[data-cat="mfg"] { transform: scale(1.06); }
+.skill-map[data-focus="mech"] g.skill-mech, .skill-map[data-focus="mfg"] g.skill-mfg { transform: scale(1.05); }
+.skill-map[data-focus="mech"] line.skill-mech { stroke: var(--mech); stroke-width: 2.5; }
+.skill-map[data-focus="mfg"] line.skill-mfg { stroke: var(--mfg); stroke-width: 2.5; }
+.skill-map[data-focus="mech"] g.skill-mech circle { fill: var(--mech); stroke: var(--mech); }
+.skill-map[data-focus="mfg"] g.skill-mfg circle { fill: var(--mfg); stroke: var(--mfg); }
+.skill-map[data-focus="mech"] g.skill-mech text, .skill-map[data-focus="mfg"] g.skill-mfg text { fill: #fff; font-weight: 500; }
+/* Shared skills get a two-tone outline so they read as belonging to both. */
+.skill-map g.shared circle { stroke: #9a9a9a; stroke-dasharray: 6 4; }
+.skill-map[data-focus] g.shared circle { stroke-dasharray: none; }
