@@ -1,6 +1,4 @@
 # idk what i am doing 7/19/2026
-import math
-
 from flask import Flask, abort, redirect, render_template
 
 app = Flask(__name__)
@@ -220,61 +218,53 @@ EXPERIENCE = [
 for job in EXPERIENCE:
     job["project_links"] = [PROJECTS_BY_SLUG[slug] for slug in job["projects"]]
 
-# Skills circle diagram on the home page: two category circles, each with its own skill bubbles.
-SKILL_GROUPS = [
-    {"name": "Mechanical Engineering", "key": "mech", "color": "#2B59C3",
-     "skills": ["SOLIDWORKS", "ANSYS", "Finite element analysis", "2D drawings", "MATLAB / Simulink"]},
-    {"name": "Manufacturing Engineering", "key": "mfg", "color": "#E0782F",
-     "skills": ["PCB manufacturing", "Design of Experiments", "Lean Six Sigma White Belt", "Metal & wood machinery",
-                "Ignition Automation"]},
+# Skills chart on the home page: one tab per category, each with skill groups
+# (parent card) and the specific skills under them (child cards).
+SKILL_TREE = [
+    {
+        "key": "mech", "name": "Mechanical Engineering",
+        "blurb": "Designing, analyzing and prototyping parts, mechanisms and assemblies.",
+        "groups": [
+            {"name": "CAD", "skills": ["SOLIDWORKS (parts, assemblies, drawings)", "2D drawings", "Tolerancing"]},
+            {"name": "Analysis & Simulation", "skills": ["ANSYS FEA", "SOLIDWORKS FEA", "Hand calculations", "MATLAB / Simulink"]},
+            {"name": "Prototyping", "skills": ["3D printing", "Machining (mills & lathes)", "Mechanical assembly"]},
+            {"name": "Programming & Data", "skills": ["Python", "Arduino (C++)", "LabVIEW", "Excel"]},
+        ],
+    },
+    {
+        "key": "mfg", "name": "Manufacturing Engineering",
+        "blurb": "Building parts, testing them, and improving how production lines run.",
+        "groups": [
+            {"name": "Process Improvement", "skills": ["PCB manufacturing", "Design of Experiments", "Root cause analysis", "Lean Six Sigma White Belt"]},
+            {"name": "Testing & Validation", "skills": ["Test plans & reports", "Validation testing (OQ/PQ)", "Calipers & micrometers"]},
+            {"name": "Fabrication", "skills": ["Machining (mills & lathes)", "Metal & wood machinery", "3D printing", "Mechanical assembly"]},
+            {"name": "Automation & Data", "skills": ["Ignition Automation", "Python", "LabVIEW", "Excel"]},
+        ],
+    },
 ]
 
-# Skills that belong to both categories. They sit on the ring between the two circles
-# and light up when either category is hovered.
-SHARED_SKILLS = ["3D printing", "Python", "Excel"]
+
+def _initials(name):
+    """Short badge text for a skill card, e.g. 'Design of Experiments' -> 'DoE', 'SOLIDWORKS' -> 'SW'."""
+    special = {"SOLIDWORKS (parts, assemblies, drawings)": "SW", "ANSYS FEA": "AN", "SOLIDWORKS FEA": "SWF",
+               "Excel": "Ex", "Python": "Py", "MATLAB / Simulink": "ML", "Design of Experiments": "DoE", "CAD": "CAD",
+               "Lean Six Sigma White Belt": "LSS", "PCB manufacturing": "PCB", "3D printing": "3D", "2D drawings": "2D",
+               "Prototyping": "Pr", "Fabrication": "Fab", "Tolerancing": "Tol", "Hand calculations": "HC",
+               "Machining (mills & lathes)": "Mc", "Mechanical assembly": "MA", "Arduino (C++)": "Ar", "LabVIEW": "LV",
+               "Root cause analysis": "RCA", "Test plans & reports": "TP", "Validation testing (OQ/PQ)": "VT",
+               "Calipers & micrometers": "CM", "Metal & wood machinery": "MW", "Ignition Automation": "IA"}
+    if name in special:
+        return special[name]
+    words = [w for w in name.replace("&", " ").replace("/", " ").split() if w[0].isalnum()]
+    return "".join(w[0].upper() for w in words[:2])
 
 
-def _wrap(text, width=11):
-    """Split a label into short lines so it fits inside a bubble."""
-    lines, line = [], ""
-    for word in text.split():
-        if line and len(line) + 1 + len(word) > width:
-            lines.append(line)
-            line = word
-        else:
-            line = f"{line} {word}".strip()
-    lines.append(line)
-    return lines
+for cat in SKILL_TREE:
+    for group in cat["groups"]:
+        group["badge"] = _initials(group["name"])
+        group["entries"] = [{"name": sk, "badge": _initials(sk)} for sk in group["skills"]]
+    cat["count"] = len({sk for g in cat["groups"] for sk in g["skills"]})
 
-
-def build_skill_diagram():
-    """Positions for the SVG diagram (viewBox 1000 x 640): hub in the middle,
-    one category on each side, skills fanned out in a half circle facing away from the hub."""
-    cx, cy, spread = 500, 320, 215
-    out = []
-    for i, group in enumerate(SKILL_GROUPS):
-        side = -1 if i == 0 else 1
-        gx = cx + side * spread
-        n = len(group["skills"])
-        bubbles = []
-        for j, skill in enumerate(group["skills"]):
-            # Angles from straight up to straight down, on the outer side.
-            t = j / (n - 1) if n > 1 else 0.5
-            ang = math.radians(-90 + 180 * t)
-            x = gx + side * 210 * math.cos(ang)
-            y = cy + 210 * math.sin(ang)
-            bubbles.append({"x": round(x, 1), "y": round(y, 1), "lines": _wrap(skill)})
-        out.append({**group, "x": gx, "y": cy, "lines": _wrap(group["name"], 12), "bubbles": bubbles})
-    # Shared skills on the hub ring: two across the top, one at the bottom.
-    shared = []
-    for skill, deg in zip(SHARED_SKILLS, (-112, -68, 90)):
-        ang = math.radians(deg)
-        shared.append({"x": round(cx + spread * math.cos(ang), 1), "y": round(cy + spread * math.sin(ang), 1),
-                       "lines": _wrap(skill)})
-    return {"cx": cx, "cy": cy, "groups": out, "shared": shared}
-
-
-SKILL_DIAGRAM = build_skill_diagram()
 
 # The two projects with renders lead the belt.
 FEATURED = ["lateral-suspension-system", "vertical-suspension-test-rig", "mars-rover-wheel-hub"]
@@ -303,7 +293,7 @@ def project_detail(slug):
 def home():
     # Featured projects lead the conveyor belt, then the rest in their usual order.
     ordered = [PROJECTS_BY_SLUG[slug] for slug in FEATURED] + [p for p in PROJECTS if p["slug"] not in FEATURED]
-    return render_template("home.html", belt=ordered, diagram=SKILL_DIAGRAM)
+    return render_template("home.html", belt=ordered, skill_tree=SKILL_TREE)
 
 
 @app.route("/about")

@@ -140,37 +140,32 @@ a.tile:hover .tile-img img { transform: scale(1.03); }
 
 .block-first { padding-top: 8px; }
 
-/* ---- Skills circle diagram ---- */
-.skill-hint { color: var(--muted); font-size: .9rem; margin: -8px 0 8px; }
-.skill-map { width: 100%; max-width: 900px; height: auto; display: block; margin: 0 auto; font-family: var(--font); }
-.skill-map text { text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
-.skill-map .ring { fill: none; stroke: #d8d8d8; stroke-width: 2; }
-.skill-map .hub { fill: #fff; stroke: #e2e2e2; stroke-width: 1.5; }
-.skill-map .hub-label { font-size: 20px; font-weight: 300; fill: var(--ink); }
-.skill-map .hub-strong { font-weight: 500; }
-.skill-map line.skill { stroke: #c9c9c9; stroke-width: 1.5; }
-.skill-map g.skill circle { fill: #fff; stroke: #bdbdbd; stroke-width: 1.5; }
-.skill-map g.skill text { font-size: 12.5px; fill: #444; }
-.skill-map .skill { transition: opacity .25s ease; }
-.skill-map g.skill circle, .skill-map g.skill text { transition: fill .25s ease, stroke .25s ease; }
-.skill-map g.skill { transform-box: fill-box; transform-origin: center; transition: opacity .25s ease, transform .25s ease; }
-.skill-map .cat { cursor: pointer; outline: none; transform-box: fill-box; transform-origin: center; transition: opacity .25s ease, transform .25s ease; }
-.skill-map .cat circle { fill: var(--c); }
-.skill-map .cat text { fill: #fff; font-size: 15px; font-weight: 500; }
-
-/* Hover or focus a category: fade everything else, emphasize its skills. */
-.skill-map[data-focus] .skill, .skill-map[data-focus] .cat { opacity: .12; }
-.skill-map[data-focus] line.skill { opacity: 0; }
-.skill-map[data-focus="mech"] line.skill-mech, .skill-map[data-focus="mfg"] line.skill-mfg { opacity: 1; }
-.skill-map[data-focus="mech"] .skill-mech, .skill-map[data-focus="mfg"] .skill-mfg,
-.skill-map[data-focus="mech"] .cat[data-cat="mech"], .skill-map[data-focus="mfg"] .cat[data-cat="mfg"] { opacity: 1; }
-.skill-map[data-focus="mech"] .cat[data-cat="mech"], .skill-map[data-focus="mfg"] .cat[data-cat="mfg"] { transform: scale(1.06); }
-.skill-map[data-focus="mech"] g.skill-mech, .skill-map[data-focus="mfg"] g.skill-mfg { transform: scale(1.05); }
-.skill-map[data-focus="mech"] line.skill-mech { stroke: var(--mech); stroke-width: 2.5; }
-.skill-map[data-focus="mfg"] line.skill-mfg { stroke: var(--mfg); stroke-width: 2.5; }
-.skill-map[data-focus="mech"] g.skill-mech circle { fill: var(--mech); stroke: var(--mech); }
-.skill-map[data-focus="mfg"] g.skill-mfg circle { fill: var(--mfg); stroke: var(--mfg); }
-.skill-map[data-focus="mech"] g.skill-mech text, .skill-map[data-focus="mfg"] g.skill-mfg text { fill: #fff; font-weight: 500; }
-/* Shared skills get a two-tone outline so they read as belonging to both. */
-.skill-map g.shared circle { stroke: #9a9a9a; stroke-dasharray: 6 4; }
-.skill-map[data-focus] g.shared circle { stroke-dasharray: none; }
+/* ---- Skills: tabbed chart, groups with branching child cards ---- */
+.skill-mech { --c: #2B59C3; --c-soft: #e8eefb; }
+.skill-mfg { --c: #E0782F; --c-soft: #fdf0e6; }
+.skill-tabs { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid #e5e5e5; }
+.skill-tab { font: inherit; font-weight: 500; font-size: .95rem; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; margin-bottom: -1px; cursor: pointer;
+    background: #f6f6f4; color: var(--muted); border: 1px solid #e5e5e5; border-radius: 8px 8px 0 0; transition: color .15s, background .15s; }
+.skill-tab .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.skill-tab:hover { color: var(--ink); }
+.skill-tab[aria-selected="true"] { background: var(--paper); color: var(--ink); border-bottom-color: var(--paper); }
+.skill-panel { border: 1px solid #e5e5e5; border-top: none; border-radius: 0 0 8px 8px; padding: 20px 24px 28px; }
+.skill-blurb { color: var(--muted); margin: 0 0 20px; }
+.skill-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 32px; align-items: start; }
+.skill-card { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid #e5e5e5; border-radius: 8px; background: var(--paper); }
+.skill-card .badge { flex: 0 0 38px; height: 38px; border-radius: 7px; background: var(--c); color: #fff; font-size: .78rem; font-weight: 500;
+    display: inline-flex; align-items: center; justify-content: center; letter-spacing: .02em; }
+.skill-parent { background: var(--c-soft); border-color: transparent; }
+.skill-parent .skill-name { font-weight: 500; }
+.skill-children .badge { background: var(--paper); color: var(--c); border: 1.5px solid var(--c); }
+/* Branch lines from the group card down to each skill. */
+.skill-children { list-style: none; margin: 0 0 0 18px; padding: 8px 0 0 22px; border-left: 1.5px solid #d6d6d6; display: grid; gap: 8px; }
+.skill-children li { position: relative; }
+.skill-children li::before { content: ""; position: absolute; left: -23.5px; top: 50%; width: 22px; border-top: 1.5px solid #d6d6d6; }
+.skill-children li:last-child::after { content: ""; position: absolute; left: -24px; top: calc(50% + 1px); bottom: -2px; width: 3px; background: var(--paper); }
+@media (max-width: 720px) {
+    .skill-panel { padding: 16px; }
+    .skill-groups { grid-template-columns: 1fr; }
+    .skill-tabs { flex-wrap: nowrap; }
+    .skill-tab { flex: 1 1 0; padding: 8px 10px; font-size: .8rem; text-align: left; line-height: 1.3; }
+}
