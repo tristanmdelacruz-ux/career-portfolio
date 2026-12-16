@@ -169,3 +169,13 @@ a.tile:hover .tile-img img { transform: scale(1.03); }
     .skill-tabs { flex-wrap: nowrap; }
     .skill-tab { flex: 1 1 0; padding: 8px 10px; font-size: .8rem; text-align: left; line-height: 1.3; }
 }
+
+/* ---- Work page: intro keeps the usual grey; project captions in black ---- */
+.work-page .lead { max-width: 680px; }
+.work-page .lead + .lead { margin-top: 14px; }
+.work-page .tile-meta, .work-page .section-title { color: var(--ink); }
+.work-page .tile-meta { font-weight: 400; }
+.work-page .tile-title { font-weight: 500; }
+
+/* ---- Page titles (Home, Work, About) in italics ---- */
+.intro h1, .about-text h1 { font-style: italic; }
