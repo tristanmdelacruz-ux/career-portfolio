@@ -14,7 +14,7 @@ PROJECTS = [
         "design_two": "Suspension_Test_Rig.png",
         "design_three": "vertical_sus_linkages.png",
         "overview": "Conceptual Vertical Suspension Test Rig to simulate external bumps on aluminum track beam",
-        "purpose": "During my time at UCI HyperXite did not have a method to validate suspension responses. We had validated our responses by using Simulink and equations of motion. So I took the initiative to 3D model a vertical suspension test rig that would react to different external forces and read the spring-damper compression.",
+        "purpose": "During my time at UCI HyperXite, we did not have a method to validate suspension responses. We had validated our responses by writing equations of motion and entering those equations into our existing Simulink model. As our timeline neared its end, I looked for new ways to help the team and took the initiative to 3D model a vertical suspension test rig that would react to different external forces and read the spring-damper compression.",
         "why": ["Create a repeatable way to compare test data against simulation results.", "Give future generations a method of physical testing."],
         "design_p1": "Using already in-house materials, I went the route to use round shafts to hold one metal plate at the top of the suspension system, and the other having free movement to oscillate. However I realized that creating a perfect fit for the metal plate to move smoothly would pose an issue.",
         "design_p2": "So my next design is taking a page out of our braking system and using linear rails mounted to metal bases to guide vertical oscillation. The pneumatic actuator would simulate an external bump and the wheel would experience force upwards to oscillate.",
@@ -103,17 +103,16 @@ PROJECTS = [
         "design_two": "fep_remote_drone.png",
         "design_three": "fep_remote_drone.png",
         "overview": "Quadcopter with claw attachment capable of lifting small payloads through a gripper mechanism",
-        "purpose": "Design the base frame for a precision cargo drone that could support the required components and carry out a payload-focused mission.",
+        "purpose": "Design the base frame for a precision cargo drone that can be fitted with a claw to pick up payloads.",
         "why": ["Provide a stable mechanical foundation for the flight and payload systems.", "Build confidence with CAD, integration, and team-based design decisions."],
-        "design_p1": "The initial frame concept used a simple cross-arm layout sized around the motor mounts and battery placement. Early sketches focused on minimizing arm flex while keeping the total weight within the flight budget.",
-        "design_p2": "As the team's electronics and payload subteams finalized their component sizes, the frame was updated to include defined attachment points for the flight controller, ESCs, and the claw mounting interface. Each change was tracked against the weight budget.",
-        "design_p3": "The final design incorporated a central body plate with extended arms and integrated standoffs for the payload claw. Landing legs were added to protect the claw mechanism on touchdown and keep the frame level during loading operations.",
+        "design_p1": "The initial frame concept used a simple cross-arm layout sized around the motor mounts and battery placement. We compared different frame concepts, including True X, Box and Hybrid layouts.",
+        "design_p2": "The final design incorporates all the necessary electrical components while staying under our target weight.",
+        "design_p3": "Lastly, we integrated the claw into the design at the finish line of the project.",
         "roadblocks": [
-            {"title": "Interfaces", "text": "Mechanical decisions depended on components being developed simultaneously by other subteams, requiring constant communication to avoid mismatches."},
-            {"title": "Weight", "text": "Each added bracket solved an attachment problem but affected the overall mass budget, requiring repeated trade studies."}
+            {"title": "Manufacturing", "text": "Most, if not all, of the manufacturing was additive manufacturing (3D printing). I had to print many prototypes because our tolerancing wasn't up to our standard, and failed prints set our timeline back further."}
         ],
-        "result": "A complete frame design that gave the team a practical base for integrating the full cargo-drone system and successfully demonstrating payload pickup.",
-        "lessons": ["Communicate interfaces early and often — waiting for other teams to finalize before starting creates bottlenecks.", "The simplest structure that meets the requirement is usually the best starting point."],
+        "result": "A successful drone: it flew and picked up the payloads at the competition. Our team also won the Sponsor's Choice award out of 3 teams.",
+        "lessons": ["Account for potential manufacturing delays in your timeline. Most of our last-minute stress came from failed or messy prints that led to unusable fits."],
     },
     {
         "slug": "mobile-gestured-robotic-arm", "clickable": True,
@@ -220,6 +219,9 @@ for job in EXPERIENCE:
 
 # Skills chart on the home page: one tab per category, each with skill groups
 # (parent card) and the specific skills under them (child cards).
+# Skills that link to a certificate (file in static/), shown as a "Certificate" link under the name.
+CERTIFICATES = {"Lean Six Sigma White Belt": "LSS_White_Belt_Certificate.pdf"}
+
 SKILL_TREE = [
     {
         "key": "mech", "name": "Mechanical Engineering",
@@ -262,7 +264,7 @@ def _initials(name):
 for cat in SKILL_TREE:
     for group in cat["groups"]:
         group["badge"] = _initials(group["name"])
-        group["entries"] = [{"name": sk, "badge": _initials(sk)} for sk in group["skills"]]
+        group["entries"] = [{"name": sk, "badge": _initials(sk), "cert": CERTIFICATES.get(sk)} for sk in group["skills"]]
     cat["count"] = len({sk for g in cat["groups"] for sk in g["skills"]})
 
 

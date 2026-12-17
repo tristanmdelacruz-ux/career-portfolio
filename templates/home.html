@@ -72,7 +72,7 @@
                 <div class="skill-card skill-parent"><span class="badge">{{ g.badge }}</span><span class="skill-name">{{ g.name }}</span></div>
                 <ul class="skill-children">
                     {% for it in g.entries %}
-                    <li class="skill-card"><span class="badge">{{ it.badge }}</span><span class="skill-name">{{ it.name }}</span></li>
+                    <li class="skill-card"><span class="badge">{{ it.badge }}</span><span class="skill-text"><span class="skill-name">{{ it.name }}</span>{% if it.cert %}<a class="skill-cert" href="{{ url_for('static', filename=it.cert) }}" target="_blank" rel="noopener">Certificate &#8599;</a>{% endif %}</span></li>
                     {% endfor %}
                 </ul>
             </div>

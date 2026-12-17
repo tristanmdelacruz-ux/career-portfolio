@@ -156,6 +156,9 @@ a.tile:hover .tile-img img { transform: scale(1.03); }
 .skill-card .badge { flex: 0 0 38px; height: 38px; border-radius: 7px; background: var(--c); color: #fff; font-size: .78rem; font-weight: 500;
     display: inline-flex; align-items: center; justify-content: center; letter-spacing: .02em; }
 .skill-parent { background: var(--c-soft); border-color: transparent; }
+.skill-text { display: flex; flex-direction: column; line-height: 1.35; }
+.skill-cert { font-size: .8rem; color: var(--c); text-decoration: underline; text-underline-offset: 2px; width: fit-content; }
+.skill-cert:hover { color: var(--ink); }
 .skill-parent .skill-name { font-weight: 500; }
 .skill-children .badge { background: var(--paper); color: var(--c); border: 1.5px solid var(--c); }
 /* Branch lines from the group card down to each skill. */
