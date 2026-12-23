@@ -224,6 +224,16 @@ CERTIFICATES = {"Lean Six Sigma White Belt": "LSS_White_Belt_Certificate.pdf"}
 
 SKILL_TREE = [
     {
+        "key": "pde", "name": "Product Design Engineering",
+        "blurb": "Taking a product from concept to a tested, manufacturable design.",
+        "groups": [
+            {"name": "Concept & Design", "skills": ["Concept development", "Design iteration", "Design reviews", "Housing & enclosure design"]},
+            {"name": "CAD & Documentation", "skills": ["SOLIDWORKS assemblies", "2D drawings", "Tolerancing", "Sheet metal design"]},
+            {"name": "Materials & Manufacturability", "skills": ["Material selection", "Design for manufacturing (DFM)", "Design for 3D printing"]},
+            {"name": "Prototyping & Validation", "skills": ["3D-printed prototypes", "Machined prototypes", "FEA validation", "Test plans & reports"]},
+        ],
+    },
+    {
         "key": "mech", "name": "Mechanical Engineering",
         "blurb": "Designing, analyzing and prototyping parts, mechanisms and assemblies.",
         "groups": [
@@ -254,7 +264,12 @@ def _initials(name):
                "Prototyping": "Pr", "Fabrication": "Fab", "Tolerancing": "Tol", "Hand calculations": "HC",
                "Machining (mills & lathes)": "Mc", "Mechanical assembly": "MA", "Arduino (C++)": "Ar", "LabVIEW": "LV",
                "Root cause analysis": "RCA", "Test plans & reports": "TP", "Validation testing (OQ/PQ)": "VT",
-               "Calipers & micrometers": "CM", "Metal & wood machinery": "MW", "Ignition Automation": "IA"}
+               "Calipers & micrometers": "CM", "Metal & wood machinery": "MW", "Ignition Automation": "IA",
+               "Concept & Design": "CD", "CAD & Documentation": "CAD", "Materials & Manufacturability": "MM",
+               "Prototyping & Validation": "PV", "Concept development": "CD", "Design iteration": "DI", "Design reviews": "DR",
+               "Housing & enclosure design": "HE", "SOLIDWORKS assemblies": "SW", "Sheet metal design": "SM",
+               "Material selection": "MS", "Design for manufacturing (DFM)": "DFM", "Design for 3D printing": "D3D",
+               "3D-printed prototypes": "3D", "Machined prototypes": "MP", "FEA validation": "FEA"}
     if name in special:
         return special[name]
     words = [w for w in name.replace("&", " ").replace("/", " ").split() if w[0].isalnum()]
